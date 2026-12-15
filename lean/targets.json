@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6e52a1dd08a89e451309b670cf74fe2cd49f199f491e60635c32633d9a5efdb4",
+      "source": {
+        "revision": "efdb7d8efcaa66aa522f92c1e791115d26c5f3de",
+        "path": "README.md",
+        "sha256": "fa579d191076646bfb2eb15a47b16d3bfe0baff0a1c18fb78323f481ae55995f",
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "OEIS A329369, revision 239, COMMENTS, Conjecture 1, line 9 of A329369.seq",
+        "prior_credit": "Mikhail Kurkov stated the biased rook interpretation in OEIS A329369 on 18 May 2021."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be OEIS A329369, with $a(0)=1$. For $n>0$, choose any integer $m\\ge 1$ with $n<2^{m-1}$, and write $n$ with $m-1$ binary digits, padding with leading zeros as needed. Then $a(n)$ counts permutations $p$ of $\\{1,\\ldots,m\\}$ whose strict excedance set $\\{i:p(i)>i\\}$ is exactly $\\{m-r:1\\le r<m,\\ \\text{bit }r-1\\text{ of }n\\text{ is }1\\}$, where bit $0$ is the least significant bit.\n\nFor every positive integer $n$, take a one-row board of length $f(n)=\\mathrm{A070941}(n)=\\lfloor\\log_2(2n)\\rfloor+1$. Color its cells by the binary digits of $2n$, with the most significant digit at the left, using white for $0$ and black for $1$. From a white cell the rook can move only to the left. From a black cell it can move only to the right. Is $a(n)$ the number of open tours that end on a white cell?",
+          "title": "Kurkov’s biased rook tour conjecture for OEIS A329369",
+          "value": "The target identifies strict-excedance counts with directed rook tour counts for every positive index."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为 OEIS A329369，且 $a(0)=1$。当 $n>0$ 时，任取满足 $n<2^{m-1}$ 的整数 $m\\ge 1$，用 $m-1$ 个二进制位写出 $n$，必要时补前导零。$a(n)$ 计数集合 $\\{1,\\ldots,m\\}$ 上严格超越集 $\\{i:p(i)>i\\}$ 恰为 $\\{m-r:1\\le r<m,\\ n\\text{ 的第 }r-1\\text{ 位为 }1\\}$ 的置换 $p$，其中第 $0$ 位是最低位。\n\n对每个正整数 $n$，取一块长度为 $f(n)=\\mathrm{A070941}(n)=\\lfloor\\log_2(2n)\\rfloor+1$ 的单行棋盘。将 $2n$ 的二进制位从最高位到最低位依次涂在从左到右的格子上，$0$ 涂白，$1$ 涂黑。车从白格出发只能向左走，从黑格出发只能向右走。终点为白格的开游历数是否等于 $a(n)$？",
+          "title": "Kurkov 关于 OEIS A329369 的受限车游历猜想",
+          "value": "该目标断言每个正整数索引的严格超越集计数等于受限车游历数。"
+        }
+      }
+    }
+  }
 }
