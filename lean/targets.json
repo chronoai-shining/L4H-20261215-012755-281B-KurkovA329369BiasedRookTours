@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "6e52a1dd08a89e451309b670cf74fe2cd49f199f491e60635c32633d9a5efdb4",
-      "source": {
-        "revision": "efdb7d8efcaa66aa522f92c1e791115d26c5f3de",
-        "path": "README.md",
-        "sha256": "fa579d191076646bfb2eb15a47b16d3bfe0baff0a1c18fb78323f481ae55995f",
-        "authors": [
-          "Mikhail Kurkov"
-        ],
-        "locator": "OEIS A329369, revision 239, COMMENTS, Conjecture 1, line 9 of A329369.seq",
-        "prior_credit": "Mikhail Kurkov stated the biased rook interpretation in OEIS A329369 on 18 May 2021."
-      },
       "reading": {
         "en": {
           "statement": "Let $a(n)$ be OEIS A329369, with $a(0)=1$. For $n>0$, choose any integer $m\\ge 1$ with $n<2^{m-1}$, and write $n$ with $m-1$ binary digits, padding with leading zeros as needed. Then $a(n)$ counts permutations $p$ of $\\{1,\\ldots,m\\}$ whose strict excedance set $\\{i:p(i)>i\\}$ is exactly $\\{m-r:1\\le r<m,\\ \\text{bit }r-1\\text{ of }n\\text{ is }1\\}$, where bit $0$ is the least significant bit.\n\nFor every positive integer $n$, take a one-row board of length $f(n)=\\mathrm{A070941}(n)=\\lfloor\\log_2(2n)\\rfloor+1$. Color its cells by the binary digits of $2n$, with the most significant digit at the left, using white for $0$ and black for $1$. From a white cell the rook can move only to the left. From a black cell it can move only to the right. Is $a(n)$ the number of open tours that end on a white cell?",
@@ -35,7 +23,43 @@
           "title": "Kurkov 关于 OEIS A329369 的受限车游历猜想",
           "value": "该目标断言每个正整数索引的严格超越集计数等于受限车游历数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0 的数列值为 1。棋盘量词从 n=1 开始，其棋盘为黑白两格。对任意 n>0，最小位宽为 ⌊log₂ n⌋+1，更大位宽对应补前导零。2n 的最高位为 1、最低位为 0，故最左格黑、最右格白。",
+        "correspondence": {
+          "conclusion": "每个合法 n 和 width 上，以该位宽的严格超越集定义得到的置换数等于指定棋盘上的开游历数。白格终止与对每对相邻访问的方向限制同时成立。 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/lean/targets/proposition/Target.lean#L17-L30",
+          "correspondence": "置换位置从一基改为零基后，源式中 i₁=m−r 对应 i=i₁−1，且 r−1=width−1−i。棋盘格 i 读第 log₂(2n)−i 位。游历置换以时间为自变量、以格号为值，Fin.last 指最后一次访问，castSucc 和 succ 给出相邻的两个访问时刻。 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/lean/targets/proposition/Target.lean#L5-L30",
+          "definitions": "置换以 m−1 位表示 n，从最低位计数。用从零开始的下标 i 表示置换位置时，应读第 width−1−i 位，其中 width=m−1。棋盘单行，按 2n 的二进制从左到右定色。游历以访问次序表示，恰访每格一次，起点任意，每步沿出发格许可的方向移动任意正距离，随后在白格停下。 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/README.md#L5-L15",
+          "hypotheses": "取所有正整数 n 和所有满足 n < 2^width 的自然数 width。每个正整数都有合法位宽。原文通过 f(n)=⌊log₂(2n)⌋+1 给出正整数上的棋盘，零项属于数列约定。 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L9 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/README.md#L5-L15",
+          "reviewer": "site-review-BKkT7Qbb20g87p5-Gx3XjKDZbO7ejHVXHKIHHa-eqTY",
+          "scope": "审查覆盖固定 COMMENTS 第 9 行的第 1 猜想以及决定其两侧含义的定义、边界和归功。第 10 行的二项变换和第 28 行由车解释引出的递推分别有各自的陈述。第 8、13 行将相关超越集结果归于 Richard Ehrenborg 与 Einar Steingrímsson 所署论文，车猜想由 Kurkov 单独署名。 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L8-L14 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L28",
+          "source_statement": "OEIS A329369 第 239 版 COMMENTS 第 1 猜想中，Mikhail Kurkov 问该数列是否计数按二进制位定色、从白格向左走且从黑格向右走、在白格结束的车开游历。第 5 行的数列定义和第 7 行的严格超越集定义确定等式左侧。“equivalently” 指与这些定义给出的数列计数相等。 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L5-L9"
+        },
+        "dependencies": "Target 导入 Mathlib，使用自然数的幂、整数二进制对数和位测试、有限序类型 Fin、置换 Equiv.Perm、子类型及其 Nat.card。宽度无关性来自补零时增加固定点的双射。棋盘长度由冻结题面直接给出的公式确定。",
+        "domains": "数列索引和二进制位宽取自然数。置换作用于 width+1 个位置，棋盘格号和访问时刻各有 log₂(2n)+1 个取值。等式两端均为有限集合的自然数基数。",
+        "evidence": {
+          "audit_sha256": "943dbbb8d80f6e6fd4011760864228950602dfdc49c6e636b41437f67e97cc2d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9169e5855bf8047de203b7307e6f02851e1e8145b9f879c4852580dd5e173ca8"
+        },
+        "nonvacuity": "n=1、width=1 时，两位置唯一严格超越第一位置的置换为交换，唯一白格终止的游历是从左侧黑格到右侧白格。n=2、width=2 时，黑白白棋盘上有三个游历，且原条目列出相应的三种置换。",
+        "preparer": "site-publication-efdb7d8efcaa66aa522f92c1e791115d26c5f3de",
+        "reviewer": "site-review-BKkT7Qbb20g87p5-Gx3XjKDZbO7ejHVXHKIHHa-eqTY",
+        "source_sha256": "fa579d191076646bfb2eb15a47b16d3bfe0baff0a1c18fb78323f481ae55995f",
+        "target_digest": "6e52a1dd08a89e451309b670cf74fe2cd49f199f491e60635c32633d9a5efdb4"
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "OEIS A329369, revision 239, COMMENTS, Conjecture 1, line 9 of A329369.seq",
+        "path": "README.md",
+        "prior_credit": "Mikhail Kurkov stated the biased rook interpretation in OEIS A329369 on 18 May 2021.",
+        "revision": "efdb7d8efcaa66aa522f92c1e791115d26c5f3de",
+        "sha256": "fa579d191076646bfb2eb15a47b16d3bfe0baff0a1c18fb78323f481ae55995f"
+      },
+      "state": "ready",
+      "target_digest": "6e52a1dd08a89e451309b670cf74fe2cd49f199f491e60635c32633d9a5efdb4"
     }
   }
 }

@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=1 属于全称范围，n=0 无正性见证，且原注对实对数在零处无棋盘约定。",
+      "clause": "positive-index",
+      "conclusion": "等式覆盖每个正整数 n。tourCount 的 _positive 参数保留题域，计数规则只用 n。",
+      "definitions": "原文棋盘长为 ⌊log₂(2n)⌋+1。对任意正 n，Nat.log2 (2*n) 正好给出该下取整。",
+      "dependencies": "使用自然数严格次序和对正 n 的二进制对数解释。",
+      "hypotheses": "n>0 是题面和对数式的共同定义域。width 另有二进制容量前提。",
+      "nonvacuity": "n=1、width=1 满足 0<1<2，故实际检验两边的计数。",
+      "quantifiers": "全称变量 n 取自然数，依赖量词 positive : 0 < n 要求给定一个严格正性的见证。任一正整数都对应一个自然数 n。",
+      "scope_and_credit": "逐字证据来自 README 第 7 行、Target 第 29 行。正域由 Kurkov 的棋盘公式给出。 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/README.md#L7 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/lean/targets/proposition/Target.lean#L29 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L9",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2^k 时，width=k 在严格上界处被排除，width=k+1 可用。棋盘尺寸由 n 唯一确定。",
+      "clause": "admissible-width",
+      "conclusion": "从 width 增至 width+1，新增最高位为零。新置换的首位置因此没有超越。在零基编号下其值至多为 0，所以必固定 0。其余位置与值统一减 1，后缀的位测试和严格不等式均保持。逆向添固定点并将其余编号加 1。迭代这个双射，任意合法位宽的基数均等于最小位宽的基数。",
+      "definitions": "取 m=width+1。对每个整数 m≥1，反向可取 width=m−1。用 width 位写 n 的充要条件是 n<2^width。",
+      "dependencies": "使用自然数的二进制容量、零位条件、有限置换和固定点双射。",
+      "hypotheses": "若 width=0，则上界为 1，与正性不相容。对每个正 n，最小允许位宽 w=⌊log₂ n⌋+1。",
+      "nonvacuity": "n=2 在 width=2 和 width=3 都允许。三种三位置置换加首固定点后各有唯一的四位置对应。",
+      "quantifiers": "给定任意正整数 n，目标遍历所有自然数 width，再对 n < 2 ^ width 的每个实例断言计数等式。",
+      "scope_and_credit": "逐字证据来自 README 第 5 行、Target 第 29 行。原条目第 5 行的 m 和位范围及第 56、57 行随 m 变化的例子支持此形式。 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/README.md#L5 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/lean/targets/proposition/Target.lean#L29 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L5 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L56-L57",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i.val=0 读最高的可用位，i.val=width−1 读最低位。p(i)=i 时严格超越为假，对应位零。",
+      "clause": "strict-excedance-set",
+      "conclusion": "双向条件要求位为 1 当且仅当 p 在该位置严格超越，逐点得到超越集的确切相等。最大位置的值必至多为最大位置本身，故第 width+1 个一基位置无需测试。",
+      "definitions": "令一基位置 j=i.val+1。由 j=m−r 和 m=width+1 得 r=width−i.val，所以原式的位号 r−1 等于 width−1−i.val。Fin 的顺序与相应自然数的顺序一致。",
+      "dependencies": "使用 Fin.castSucc、有限类型置换、自然数位测试及有限子类型的 Nat.card。",
+      "hypotheses": "正索引分支可使用置换定义。i.val<width 保证位号在 0 到 width−1 之间，两次自然数减法都在合法范围内。",
+      "nonvacuity": "n=2、width=2 时只有第一个一基位置必须超越。全部解为 213、312、321，与原例相同。",
+      "quantifiers": "对于每个合法 n 和 width，遍历 Fin (width+1) 的置换，并对每个 i : Fin width 检验严格超越。",
+      "scope_and_credit": "逐字证据来自 README 第 5 行、Target 第 8 至 10 行。第 5、7 行给出数列定义，OEIS 将相关研究归功于 Ehrenborg 与 Steingrímsson。 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/README.md#L5 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/lean/targets/proposition/Target.lean#L8-L10 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L5-L8 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零项属于数列。若额外采用补零后的置换解释，每个位置都满足 p(i)≤i。置换保持所有编号的总和，故处处取等号，只有恒等置换，也给出 1。",
+      "clause": "zero-term",
+      "conclusion": "令 n=0，条件成立并直接返回 1。令 n>0，条件为假，转入严格超越集计数。",
+      "definitions": "分支 if n = 0 then 1 把 a(0)=1 作为定义的一部分。",
+      "dependencies": "使用自然数相等判定与 if 的定义，恒等置换论证额外使用有限和。",
+      "hypotheses": "数列零项有记录。原文给出的对数棋盘公式域为正整数。",
+      "nonvacuity": "width=0 和 width=3 均实际满足零项的分支条件。",
+      "quantifiers": "对每个自然数 width，sequenceCount 在 n=0 的取值都为 1。目标等式只在 0<n 时实例化。",
+      "scope_and_credit": "逐字证据来自 README 第 5 行、Target 第 6 行。源数据从零开始，相关公式也明列 a(0)=1。 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/README.md#L5 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/lean/targets/proposition/Target.lean#L5-L7 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L2 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L28 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L70",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "左端读最高位，故为黑。右端读最末的零，故为白。任意正 n 至少有这两个格。",
+      "clause": "board-and-colors",
+      "conclusion": "若 n 的最小位宽为 w，则 2n 是其二进制左移一位，故 ℓ=w。格号 i<w 读 2n 的第 w−i 位，等于 n 的第 w−1−i 位。最后一格读 2n 的第 0 位，必白。棋盘的黑格正好给出最小位宽下的严格超越位置。",
+      "definitions": "2n 的二进制恰有 ℓ+1 位。格号从左到右增加，读位号 ℓ−i。测试结果 true 表示黑，false 表示白。",
+      "dependencies": "使用 Nat.log2、Nat.testBit、Fin 范围和乘以二的移位恒等式。",
+      "hypotheses": "n>0 给出 2n>0。Fin (ℓ+1) 保证 i≤ℓ，使位号完整遍历 ℓ 至 0。",
+      "nonvacuity": "n=1 时 2n 为二进制 10，棋盘为黑白。n=2 时为 100，棋盘为黑白白。",
+      "quantifiers": "每个正 n 确定一块棋盘。对每个格号 i∈{0,…,ℓ}，其中 ℓ=⌊log₂(2n)⌋，逐格读出颜色。",
+      "scope_and_credit": "逐字证据来自 README 第 7 行、Target 第 13 至 14 行。长度、颜色和二进制数取自 Kurkov 的第 9 行。 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/README.md#L7 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/lean/targets/proposition/Target.lean#L12-L14 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L9",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ℓ≥1，所以最小实例已有一次移动。终点时刻 ℓ 各有唯一格号。",
+      "clause": "visit-order",
+      "conclusion": "每个置换给出一个无重复且覆盖全盘的访问次序。每个如此访问的有序列表也唯一确定一个置换。这两个构造互逆。",
+      "definitions": "把时间和格号分别标为 0 至 ℓ。tour(t) 表示时刻 t 所访问的格。Equiv.Perm 同时提供单射和满射。",
+      "dependencies": "使用有限类型上的双射和有限子类型的基数。",
+      "hypotheses": "棋盘长度为 ℓ+1。起点由 tour(0) 决定，题面允许任意格作为起点，只要求整个访问次序合法。",
+      "nonvacuity": "n=2 的合法次序既包括由左端开始的 (0,2,1)，也包括从白格开始的 (1,0,2) 和 (2,0,1)。",
+      "quantifiers": "对每个正 n，候选访问次序遍历 ℓ+1 个格号上的所有置换，随后以方向和终点条件筛选。",
+      "scope_and_credit": "逐字证据来自 README 第 15 行、Target 第 18 至 19 行。原文的开游历由冻结题面的定义展开。 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/README.md#L15 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/lean/targets/proposition/Target.lean#L17-L25 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L9",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最末一步从时刻 ℓ−1 到 ℓ。跨度大于一的步骤也满足严格比较。",
+      "clause": "directed-moves",
+      "conclusion": "真分支要求下一个格号较大，正是从黑格右行。假分支要求下一个格号较小，正是从白格左行。格号差为任意正整数即可。",
+      "definitions": "较大格号在右，较小格号在左。条件按离开的格 tour(i) 的颜色选分支。",
+      "dependencies": "使用 Fin 的严格次序、castSucc、succ 和 Nat.testBit 的布尔值。",
+      "hypotheses": "同一行上的任意两个不同格按格号严格比较。每一时刻的出发格有唯一色值。",
+      "nonvacuity": "在 n=2 的棋盘上，(0,2,1) 先从黑格右跨两格，再从白格左走一格，满足两个分支。",
+      "quantifiers": "对每个候选 tour，∀ i : Fin last 遍历全部 ℓ 个相邻访问时刻对。castSucc 对应 i，succ 对应 i+1。",
+      "scope_and_credit": "逐字证据来自 README 第 7 行、Target 第 21 至 25 行。移动规则取自 Kurkov 第 9 行，跨度惯例见 README 第 15 行。 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/README.md#L7 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/README.md#L15 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/lean/targets/proposition/Target.lean#L21-L25 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L9",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 唯一合法次序为 (0,1)，停在格 1。若额外从格 1 向左，确实可回到格 0。",
+      "clause": "open-white-finish",
+      "conclusion": "满足终点布尔等式和所有相邻方向条件的访问次序，恰是停在白格的开游历。末时刻没有出发步，因此即使能从末格走回起点，该次序依然合乎定义。",
+      "definitions": "Fin.last last 是时刻 ℓ，tour 在该时刻的值是终点格。布尔值 false 指白格。",
+      "dependencies": "使用 Fin.last、布尔取值和量词 ∀ i : Fin last 的有限范围。",
+      "hypotheses": "原问要求末格白，冻结定义的开游历在末格停下，移动从相邻访问对读取。",
+      "nonvacuity": "对于 n=2，(0,2,1) 的白格终点是格 1，(1,0,2) 的白格终点是格 2，白格终点可取不同位置。",
+      "quantifiers": "每条候选游历恰在最后访问时刻 Fin.last last 检查终点颜色。移动条件的时间量词只遍历 ℓ 之前的时刻。",
+      "scope_and_credit": "逐字证据来自 README 第 7 行、Target 第 20 行，停步解释见 README 第 15 行。Kurkov 在第 9 行明确要求白格终点。 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/README.md#L7 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/README.md#L15 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/lean/targets/proposition/Target.lean#L20-L25 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L9",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单元素循环转成长度一的块，对应置换的固定点。最后一个块的最大元素是游历终点。n=0 只有数列零项，目标的计数等式从 n=1 开始。",
+      "clause": "equal-counts",
+      "conclusion": "把置换 p 的每个循环按 p 的方向写成一个词，旋转至该循环的最大元素在末尾，再按各循环最大元素严格递减拼接。块内每步从 v 到 p(v)，故方向由 v 的颜色决定。块末 v 是本循环最大值，满足 p(v)≤v，故为白格，且下一个块的每个格都小于 v，跨块的一步向左。最后一个块的末格也为白。反向把游历在从右向左看的极大值处切块，即每个严格大于其右方全部值的格之后切开。每个块末是本块最大元素。若块内有比块末更大的值，取块内最大值，它也比块末右边的所有值大，因而本应是更早的切点。把块内相邻项作为置换的映射，并令块末回到块首。块末因下一步向左或整体终点为白，回到块首是非超越，单元素块给出固定点。两个构造互逆，故两有限集合等势。这一纸面论证给出对计数等式的独立核对。",
+      "definitions": "两次 Nat.card 分别计算严格超越条件子类型和合法游历子类型的基数。以最小位宽 w 编号时，黑格正好对应规定的超越位置，格 w 必白。",
+      "dependencies": "使用有限置换的循环分解、有限全序中的唯一最大元素、右至左极大值分块和由双射得自然数基数相等。",
+      "hypotheses": "先用补零双射取最小位宽。此时置换位置与棋盘格都编号为 0 至 w。p(v)>v 当且仅当 v 是黑格，最后一位置 w 必满足 p(w)≤w。",
+      "nonvacuity": "n=1 的置换交换两格，对应词 (0,1)。n=2 得到三条合法次序 (0,2,1)、(1,0,2)、(2,0,1)，与原例的 a(2)=3 相符。",
+      "quantifiers": "对每个正 n 及每个合法 width，以同一个 n 比较两个自然数。右侧由 n 决定，左侧的任意合法 width 可归约到最小位宽 w。",
+      "scope_and_credit": "逐字证据来自 README 第 7 行、Target 第 30 行。Kurkov 的原始计数等价见第 9 行。固定实施件给出此等式的 Lean 陈述，循环分解是本审查的纸面核对。 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/README.md#L7 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/lean/targets/proposition/Target.lean#L27-L30 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L9 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L56-L57",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9169e5855bf8047de203b7307e6f02851e1e8145b9f879c4852580dd5e173ca8",
+  "repository": "lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours",
+  "reviewer_operation": "site-review-BKkT7Qbb20g87p5-Gx3XjKDZbO7ejHVXHKIHHa-eqTY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261215-012755-281B-KurkovA329369BiasedRookTours 对应管理登记内部记录 6b20979b2b3d673d0889281b。登记及审查管理回执均为 HTTP 200，审查回执正文逐字段等于 review-context.json，状态为 awaiting_review，冻结修订为 1。登记及英文译文的标题、题面、出处和假设逐字对应 README 第 1、5、7、11、15 行。登记与修正出版请求中的 leanStatement 解码后逐字节等于冻结 Target 和实施件 Target，含末尾换行。重算 Target 的 SHA-256 与审查上下文及修正摘要一致。冻结 README 的 SHA-256 为 fa579d191076646bfb2eb15a47b16d3bfe0baff0a1c18fb78323f481ae55995f，修正出版请求的 SHA-256 为 5f362b5acad7b9c4125b014aeff46ce91bc3c84c511e83627b4f13da946e3c9d。 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/README.md#L1-L15 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/lean/targets/proposition/Target.lean#L1-L30\n\n固定 OEIS 快照 A329369.seq 的 SHA-256 为 26cad1e93272ba6d7feade17fffb07fb1e5eea305d50ba45ab1a46d09582a887，与来源和实施摘要一致。第 1 行记为第 239 版。第 9 行去掉 %C A329369 字段前缀后，与原问记录的完整引句逐字相同。该行给出车猜想的署名 Mikhail Kurkov、日期 2021 年 5 月 18 日、棋盘长度、两色对应、出发格移动方向和白格终点。第 5、7 行给出数列与严格超越集的含义，第 2、28、56、57 行支持 a(0)=a(1)=1 和小例。登记的作者、原始猜想引文和出处定位一致指向第 9 行。第 71 行是 Kurkov 于 2019 年提交数列的署名，第 8、13 行归功 Ehrenborg 和 Steingrímsson 的相关超越集结果，第 10、28 行各陈述独立问题。随附实施件提供闭合命题和出版资料，原固定条目以猜想形式记载车解释。本审查以源码及数学对应为依据。 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L1-L14 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L28 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L56-L57 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L71\n\n第 9 行的对数公式确定正整数上的棋盘，零项由数列定义保留。冻结题面将位序、任意正距离移动、逐格恰访一次和开游历的停步方式写明。二进制按通常的最高位居左排列。n=1 的唯一游历允许从终点走回起点而实际停步，小例支持按是否执行闭合一步理解“开”。n=2 的三条游历都跨格，支持任意正距离。补一个前导零有固定点双射，故所有允许的置换尺寸都保留同一个数列值。逐条审计还给出有限计数为何对应的纸面双射。 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/README.md#L5-L15 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L9 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L56-L57\n\n格式核对采用指定的 remark3Item2 的 request.json、response.json、after.json 和 disclosure.json。该请求获 HTTP 200，后续状态为 submitted，披露结果为 accepted。将请求去掉 agentDisclosure 后按键排序作紧凑 UTF-8 JSON 序列化，重算 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2。对响应正文同样序列化得到 dec5b2abdeb65c70046d6bc5bbb15531437e4fa7ab63fdcf82549fd71c0040a6。两值均与披露回执相符。本件采用其业务正文的字段与类型，并逐项比对固定 OpenAPI 的 ProblemReviewInput。proposal 采用 review_scope、双语纯文字 reading 和逐字证据对。audit 用 supported、source_completeness_argument 和逐一对应的 matches 条款。",
+  "source_digest": "fa579d191076646bfb2eb15a47b16d3bfe0baff0a1c18fb78323f481ae55995f",
+  "target_id": "proposition"
+}

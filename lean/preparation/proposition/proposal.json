@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$",
+      "id": "positive-index",
+      "lean_fragment": "∀ (n width : ℕ) (positive : 0 < n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "choose any integer $m\\ge 1$ with $n<2^{m-1}$, and write $n$ with $m-1$ binary digits, padding with leading zeros as needed.",
+      "id": "admissible-width",
+      "lean_fragment": "n < 2 ^ width →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then $a(n)$ counts permutations $p$ of $\\{1,\\ldots,m\\}$ whose strict excedance set $\\{i:p(i)>i\\}$ is exactly $\\{m-r:1\\le r<m,\\ \\text{bit }r-1\\text{ of }n\\text{ is }1\\}$, where bit $0$ is the least significant bit.",
+      "id": "strict-excedance-set",
+      "lean_fragment": "Nat.card { p : Equiv.Perm (Fin (width + 1)) //\n      ∀ i : Fin width, i.castSucc < p i.castSucc ↔\n        Nat.testBit n (width - 1 - i.val) = true }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $a(0)=1$.",
+      "id": "zero-term",
+      "lean_fragment": "if n = 0 then 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "take a one-row board of length $f(n)=\\mathrm{A070941}(n)=\\lfloor\\log_2(2n)\\rfloor+1$. Color its cells by the binary digits of $2n$, with the most significant digit at the left, using white for $0$ and black for $1$.",
+      "id": "board-and-colors",
+      "lean_fragment": "def kurkovA329369Rook_blackCell (n : ℕ) (i : Fin (Nat.log2 (2 * n) + 1)) : Bool :=\n  Nat.testBit (2 * n) (Nat.log2 (2 * n) - i.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A tour is an ordered visit to every cell exactly once.",
+      "id": "visit-order",
+      "lean_fragment": "Nat.card { tour : Equiv.Perm (Fin (last + 1)) //",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "From a white cell the rook can move only to the left. From a black cell it can move only to the right.",
+      "id": "directed-moves",
+      "lean_fragment": "∀ i : Fin last,\n        if kurkovA329369Rook_blackCell n (tour i.castSucc) then\n          tour i.castSucc < tour i.succ\n        else\n          tour i.succ < tour i.castSucc",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "open tours that end on a white cell",
+      "id": "open-white-finish",
+      "lean_fragment": "kurkovA329369Rook_blackCell n (tour (Fin.last last)) = false",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $a(n)$ the number of open tours that end on a white cell?",
+      "id": "equal-counts",
+      "lean_fragment": "kurkovA329369Rook_sequenceCount n width = kurkovA329369Rook_tourCount n positive",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-efdb7d8efcaa66aa522f92c1e791115d26c5f3de",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the equality for every positive index and every binary width large enough to represent it. Each tour visits every cell exactly once, moves in the direction allowed by the color of the cell it leaves, and ends on a white cell.",
+      "credit": "Mikhail Kurkov proposed the rook interpretation on May 18, 2021, in the comments to OEIS A329369. The entry credits Richard Ehrenborg and Einar Steingrímsson for related results on excedance sets.",
+      "motivation": "The sequence counts permutations according to the positions where a permutation value exceeds its position. The rook question asks whether the same numbers also count visits on a board whose colors come from binary digits.",
+      "statement": "Let $a(n)$ be OEIS A329369, with $a(0)=1$. For $n>0$, choose any integer $m\\ge 1$ with $n<2^{m-1}$, and write $n$ with $m-1$ binary digits, padding with leading zeros as needed. Then $a(n)$ counts permutations $p$ of $\\{1,\\ldots,m\\}$ whose strict excedance set $\\{i:p(i)>i\\}$ is exactly $\\{m-r:1\\le r<m,\\ \\text{bit }r-1\\text{ of }n\\text{ is }1\\}$, where bit $0$ is the least significant bit.\n\nFor every positive integer $n$, take a one-row board of length $f(n)=\\mathrm{A070941}(n)=\\lfloor\\log_2(2n)\\rfloor+1$. Color its cells by the binary digits of $2n$, with the most significant digit at the left, using white for $0$ and black for $1$. From a white cell the rook can move only to the left. From a black cell it can move only to the right. Is $a(n)$ the number of open tours that end on a white cell?",
+      "title": "Kurkov’s biased rook tour conjecture for OEIS A329369"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个正整数索引和每个足以写下该索引的二进制位宽陈述计数等式。每次游历恰好访问每个格子一次，每步沿离开格的颜色所允许的方向行走，最后停在白格。",
+      "credit": "Mikhail Kurkov 于二零二一年五月十八日在整数数列在线百科全书的 A329369 条目评论中提出车游历解释。条目将相关的严格超越集结果归功于 Richard Ehrenborg 和 Einar Steingrímsson。",
+      "motivation": "这个数列按置换值严格大于所在位置的那些位置来计数。车游历问题问，同一列数能否计数由二进制位给棋盘定色后得到的游历。",
+      "statement": "设 $a(n)$ 为 OEIS A329369，且 $a(0)=1$。当 $n>0$ 时，任取满足 $n<2^{m-1}$ 的整数 $m\\ge 1$，用 $m-1$ 个二进制位写出 $n$，必要时补前导零。$a(n)$ 计数集合 $\\{1,\\ldots,m\\}$ 上严格超越集 $\\{i:p(i)>i\\}$ 恰为 $\\{m-r:1\\le r<m,\\ n\\text{ 的第 }r-1\\text{ 位为 }1\\}$ 的置换 $p$，其中第 $0$ 位是最低位。\n\n对每个正整数 $n$，取一块长度为 $f(n)=\\mathrm{A070941}(n)=\\lfloor\\log_2(2n)\\rfloor+1$ 的单行棋盘。将 $2n$ 的二进制位从最高位到最低位依次涂在从左到右的格子上，$0$ 涂白，$1$ 涂黑。车从白格出发只能向左走，从黑格出发只能向右走。终点为白格的开游历数是否等于 $a(n)$？",
+      "title": "Kurkov 关于 OEIS A329369 的受限车游历猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours",
+  "review_scope": {
+    "boundary_cases": "n=0 的数列值为 1。棋盘量词从 n=1 开始，其棋盘为黑白两格。对任意 n>0，最小位宽为 ⌊log₂ n⌋+1，更大位宽对应补前导零。2n 的最高位为 1、最低位为 0，故最左格黑、最右格白。",
+    "correspondence": {
+      "conclusion": "每个合法 n 和 width 上，以该位宽的严格超越集定义得到的置换数等于指定棋盘上的开游历数。白格终止与对每对相邻访问的方向限制同时成立。 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/lean/targets/proposition/Target.lean#L17-L30",
+      "correspondence": "置换位置从一基改为零基后，源式中 i₁=m−r 对应 i=i₁−1，且 r−1=width−1−i。棋盘格 i 读第 log₂(2n)−i 位。游历置换以时间为自变量、以格号为值，Fin.last 指最后一次访问，castSucc 和 succ 给出相邻的两个访问时刻。 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/lean/targets/proposition/Target.lean#L5-L30",
+      "definitions": "置换以 m−1 位表示 n，从最低位计数。用从零开始的下标 i 表示置换位置时，应读第 width−1−i 位，其中 width=m−1。棋盘单行，按 2n 的二进制从左到右定色。游历以访问次序表示，恰访每格一次，起点任意，每步沿出发格许可的方向移动任意正距离，随后在白格停下。 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/README.md#L5-L15",
+      "hypotheses": "取所有正整数 n 和所有满足 n < 2^width 的自然数 width。每个正整数都有合法位宽。原文通过 f(n)=⌊log₂(2n)⌋+1 给出正整数上的棋盘，零项属于数列约定。 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L9 https://github.com/lean4human/L4H-20261215-012755-281B-KurkovA329369BiasedRookTours/blob/efdb7d8efcaa66aa522f92c1e791115d26c5f3de/README.md#L5-L15",
+      "reviewer": "site-review-BKkT7Qbb20g87p5-Gx3XjKDZbO7ejHVXHKIHHa-eqTY",
+      "scope": "审查覆盖固定 COMMENTS 第 9 行的第 1 猜想以及决定其两侧含义的定义、边界和归功。第 10 行的二项变换和第 28 行由车解释引出的递推分别有各自的陈述。第 8、13 行将相关超越集结果归于 Richard Ehrenborg 与 Einar Steingrímsson 所署论文，车猜想由 Kurkov 单独署名。 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L8-L14 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L28",
+      "source_statement": "OEIS A329369 第 239 版 COMMENTS 第 1 猜想中，Mikhail Kurkov 问该数列是否计数按二进制位定色、从白格向左走且从黑格向右走、在白格结束的车开游历。第 5 行的数列定义和第 7 行的严格超越集定义确定等式左侧。“equivalently” 指与这些定义给出的数列计数相等。 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L5-L9"
+    },
+    "dependencies": "Target 导入 Mathlib，使用自然数的幂、整数二进制对数和位测试、有限序类型 Fin、置换 Equiv.Perm、子类型及其 Nat.card。宽度无关性来自补零时增加固定点的双射。棋盘长度由冻结题面直接给出的公式确定。",
+    "domains": "数列索引和二进制位宽取自然数。置换作用于 width+1 个位置，棋盘格号和访问时刻各有 log₂(2n)+1 个取值。等式两端均为有限集合的自然数基数。",
+    "nonvacuity": "n=1、width=1 时，两位置唯一严格超越第一位置的置换为交换，唯一白格终止的游历是从左侧黑格到右侧白格。n=2、width=2 时，黑白白棋盘上有三个游历，且原条目列出相应的三种置换。",
+    "preparer": "site-publication-efdb7d8efcaa66aa522f92c1e791115d26c5f3de",
+    "reviewer": "site-review-BKkT7Qbb20g87p5-Gx3XjKDZbO7ejHVXHKIHHa-eqTY",
+    "source_sha256": "fa579d191076646bfb2eb15a47b16d3bfe0baff0a1c18fb78323f481ae55995f",
+    "target_digest": "6e52a1dd08a89e451309b670cf74fe2cd49f199f491e60635c32633d9a5efdb4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "OEIS A329369, revision 239, COMMENTS, Conjecture 1, line 9 of A329369.seq",
+    "path": "README.md",
+    "prior_credit": "Mikhail Kurkov stated the biased rook interpretation in OEIS A329369 on 18 May 2021.",
+    "revision": "efdb7d8efcaa66aa522f92c1e791115d26c5f3de",
+    "sha256": "fa579d191076646bfb2eb15a47b16d3bfe0baff0a1c18fb78323f481ae55995f"
+  },
+  "source_digest": "fa579d191076646bfb2eb15a47b16d3bfe0baff0a1c18fb78323f481ae55995f",
+  "sources": {
+    "README.md": {
+      "sha256": "fa579d191076646bfb2eb15a47b16d3bfe0baff0a1c18fb78323f481ae55995f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The source count on permutations of width + 1 positions, with the recorded zero term.\nFor positive n, n < 2 ^ width ensures that width binary digits suffice. -/\nnoncomputable def kurkovA329369Rook_sequenceCount (n width : ℕ) : ℕ :=\n  if n = 0 then 1\n  else\n    Nat.card { p : Equiv.Perm (Fin (width + 1)) //\n      ∀ i : Fin width, i.castSucc < p i.castSucc ↔\n        Nat.testBit n (width - 1 - i.val) = true }\n\n/-- The cell indices increase from left to right, starting with the most significant bit. -/\ndef kurkovA329369Rook_blackCell (n : ℕ) (i : Fin (Nat.log2 (2 * n) + 1)) : Bool :=\n  Nat.testBit (2 * n) (Nat.log2 (2 * n) - i.val)\n\n/-- Valid visiting orders of the board for a positive index n. -/\nnoncomputable def kurkovA329369Rook_tourCount (n : ℕ) (_positive : 0 < n) : ℕ :=\n  let last := Nat.log2 (2 * n)\n  Nat.card { tour : Equiv.Perm (Fin (last + 1)) //\n    kurkovA329369Rook_blackCell n (tour (Fin.last last)) = false ∧\n      ∀ i : Fin last,\n        if kurkovA329369Rook_blackCell n (tour i.castSucc) then\n          tour i.castSucc < tour i.succ\n        else\n          tour i.succ < tour i.castSucc }\n\n/-- Mikhail Kurkov, OEIS A329369, COMMENTS Conjecture 1, 18 May 2021. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n width : ℕ) (positive : 0 < n), n < 2 ^ width →\n    kurkovA329369Rook_sequenceCount n width = kurkovA329369Rook_tourCount n positive\n",
+    "state": "preparing",
+    "target_digest": "6e52a1dd08a89e451309b670cf74fe2cd49f199f491e60635c32633d9a5efdb4"
+  },
+  "target_id": "proposition"
+}
